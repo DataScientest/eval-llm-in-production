@@ -79,11 +79,11 @@ class SecurityConfig:
     ]
 
 
-def get_default_model(litellm_url: str) -> str:
+def get_default_model() -> str:
     """Get the best available model based on priority."""
     import requests
     try:
-        response = requests.get(f"{litellm_url}/models", timeout=5)
+        response = requests.get(f"{settings.LITELLM_URL}/models", timeout=5)
         response.raise_for_status()
         available_models = [model["id"] for model in response.json().get("data", [])]
 
